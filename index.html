@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毛概模拟考试系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>毛概模拟考试系统</h1>
+            <p>考试范围：第一章第三节、第二章第二节/第三节、第三章第三节、第四章第二节、第六章第一节/第二节、第七章第一节、第八章第一节/第二节</p>
+            <div id="user-info" class="hidden" style="text-align: right; margin-top: 10px;">
+                <span>当前用户：<strong id="current-username"></strong></span>
+                <button id="logout-btn" style="padding: 5px 10px; font-size: 14px; background-color: #7f8c8d; margin-left: 10px;">退出登录</button>
+            </div>
+        </header>
+
+        <div id="login-container" style="text-align: center; padding: 40px;">
+            <h2>用户登录</h2>
+            <input type="text" id="username-input" placeholder="请输入用户名" style="padding: 10px; font-size: 16px; width: 200px;">
+            <button id="login-btn" style="padding: 10px 20px;">进入系统</button>
+        </div>
+
+        <div id="main-controls" class="controls hidden">
+            <label for="exam-select">选择试卷：</label>
+            <select id="exam-select">
+                <option value="0">模拟试卷四（重要会议专项）</option>
+                <option value="1">模拟试卷一</option>
+                <option value="2">模拟试卷二</option>
+                <option value="3">模拟试卷三</option>
+            </select>
+            <button id="load-exam">开始考试</button>
+            <button id="view-mistakes" style="background-color: #e74c3c; margin-left: 10px;">我的错题本</button>
+        </div>
+
+        <div id="mistake-container" class="hidden">
+            <h2>我的错题本</h2>
+            <div id="mistake-list"></div>
+            <button id="back-to-exam" style="margin-top: 20px;">返回考试</button>
+        </div>
+
+        <div id="exam-container" class="hidden">
+            <div class="section" id="mcq-section">
+                <h2>一、选择题（每题1分，共20分）</h2>
+                <div id="mcq-questions"></div>
+            </div>
+
+            <div class="section" id="saq-section">
+                <h2>二、简答题（每题10分，共40分）</h2>
+                <div id="saq-questions"></div>
+            </div>
+
+            <div class="section" id="essay-section">
+                <h2>三、论述题（每题20分，共40分）</h2>
+                <div id="essay-questions"></div>
+            </div>
+
+            <div class="actions">
+                <button id="submit-exam">提交试卷 / 查看答案</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
